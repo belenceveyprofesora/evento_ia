@@ -1,0 +1,104 @@
+{
+  "version": 1,
+  "actualizado": "2026-11-27T21:13:02.143Z",
+  "config": {
+    "agendaActiva": false,
+    "agendaApertura": "",
+    "mensajeAgendaCerrada": {
+      "es": "",
+      "en": ""
+    },
+    "mensajeContacto": {
+      "es": "",
+      "en": ""
+    }
+  },
+  "catalogos": {
+    "perfiles": [
+      {
+        "id": "profesional",
+        "es": "Profesional",
+        "en": "Professional"
+      },
+      {
+        "id": "emprendedor",
+        "es": "Emprendedor/a",
+        "en": "Entrepreneur"
+      },
+      {
+        "id": "tecnico",
+        "es": "Técnico/a",
+        "en": "Technical specialist"
+      }
+    ],
+    "industrias": [
+      {
+        "id": "tecnologia",
+        "es": "Tecnología y software",
+        "en": "Technology & software"
+      },
+      {
+        "id": "salud",
+        "es": "Salud",
+        "en": "Healthcare"
+      },
+      {
+        "id": "educacion",
+        "es": "Educación",
+        "en": "Education"
+      },
+      {
+        "id": "finanzas",
+        "es": "Finanzas y seguros",
+        "en": "Finance & insurance"
+      },
+      {
+        "id": "comercio",
+        "es": "Comercio y retail",
+        "en": "Retail & commerce"
+      },
+      {
+        "id": "industria",
+        "es": "Industria y manufactura",
+        "en": "Manufacturing"
+      },
+      {
+        "id": "agroindustria",
+        "es": "Agroindustria",
+        "en": "Agribusiness"
+      },
+      {
+        "id": "servicios",
+        "es": "Servicios profesionales y consultoría",
+        "en": "Professional services & consulting"
+      },
+      {
+        "id": "medios",
+        "es": "Medios y marketing",
+        "en": "Media & marketing"
+      },
+      {
+        "id": "publico",
+        "es": "Sector público y ONG",
+        "en": "Public sector & NGOs"
+      },
+      {
+        "id": "otra",
+        "es": "Otra",
+        "en": "Other"
+      }
+    ]
+  },
+  "participantes": [
+    {
+      "dni": "31507315",
+      "nombre": "Belén",
+      "apellido": "Cevey",
+      "cargo": "Programadora",
+      "empresa": "VyRA",
+      "perfil": "profesional",
+      "industria": "tecnologia",
+      "linkedin": "https://www.linkedin.com/in/belencevey"
+    }
+  ]
+}
