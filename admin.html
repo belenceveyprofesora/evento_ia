@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0B1026">
+  <title>Administración · AI Next Step 2026</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <header class="encabezado">
+    <div class="contenedor">
+      <a class="marca" href="./">AI Next <span>Step</span> 2026</a>
+      <span style="color:var(--c-texto-2);font-weight:600">Administración</span>
+    </div>
+  </header>
+
+  <main class="contenedor pagina">
+    <div class="admin-barra">
+      <div class="grupo">
+        <span id="estado" class="estado lectura" role="status" aria-live="polite">Modo lectura</span>
+      </div>
+      <div class="grupo">
+        <button type="button" class="btn btn-secundario btn-chico" id="btn-recargar">Recargar del servidor</button>
+        <button type="button" class="btn btn-secundario btn-chico" id="btn-ajustes">Ajustes de GitHub</button>
+        <button type="button" class="btn btn-primario" id="btn-guardar">Guardar (git)</button>
+      </div>
+    </div>
+
+    <div id="aviso-lectura" class="aviso">Modo lectura: cargá tu token para guardar en git</div>
+    <div id="aviso-error" class="aviso error" role="alert" hidden style="margin-top:.8rem"></div>
+
+    <div class="pestanas" role="tablist" aria-label="Secciones">
+      <button type="button" role="tab" data-tab="participantes" aria-selected="true">Participantes</button>
+      <button type="button" role="tab" data-tab="importar" aria-selected="false">Importar listado</button>
+      <button type="button" role="tab" data-tab="fotos" aria-selected="false">Fotos</button>
+      <button type="button" role="tab" data-tab="catalogos" aria-selected="false">Catálogos</button>
+      <button type="button" role="tab" data-tab="config" aria-selected="false">Agenda y textos</button>
+    </div>
+
+    <!-- ===== Participantes ===== -->
+    <section id="tab-participantes" role="tabpanel">
+      <div class="herramientas">
+        <input type="search" id="p-buscar" placeholder="Buscar por nombre, DNI, empresa…" aria-label="Buscar participantes">
+        <button type="button" class="btn btn-primario btn-chico" id="p-nuevo">Nuevo participante</button>
+        <button type="button" class="btn btn-secundario btn-chico" id="p-exportar">Exportar CSV</button>
+      </div>
+      <p id="p-contador" style="color:var(--c-texto-2)" aria-live="polite"></p>
+      <div class="tabla-wrap">
+        <table>
+          <thead><tr><th></th><th>Apellido y nombre</th><th>DNI</th><th>Cargo</th><th>Empresa</th><th>Perfil</th><th>Industria</th><th>LinkedIn</th><th>Acciones</th></tr></thead>
+          <tbody id="p-tabla"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ===== Importar ===== -->
+    <section id="tab-importar" role="tabpanel" hidden>
+      <div class="panel">
+        <h2>Importar listado de aprobados</h2>
+        <p style="color:var(--c-texto-2)">Archivo CSV o Excel con las columnas: Nombre, Apellido, DNI, Rol / cargo, Empresa, Perfil, Industria, LinkedIn y Email. El email <strong>no se guarda</strong> (el repositorio es público). Se revisa todo antes de aplicar y nunca se borra a nadie.</p>
+        <div class="campo">
+          <label for="i-archivo">Archivo</label>
+          <input type="file" id="i-archivo" accept=".csv,.tsv,.txt,.xlsx,.xls">
+        </div>
+        <button type="button" class="btn btn-secundario btn-chico" id="i-plantilla">Descargar plantilla CSV</button>
+        <div id="i-informe" style="margin-top:1rem"></div>
+      </div>
+    </section>
+
+    <!-- ===== Fotos ===== -->
+    <section id="tab-fotos" role="tabpanel" hidden>
+      <div class="panel">
+        <h2>Cargar fotos</h2>
+        <p style="color:var(--c-texto-2)">Elegí varias fotos a la vez. Cada archivo debe llamarse con el DNI del participante (por ejemplo <code>12345678.jpg</code>). Se recortan a cuadrado, se achican y quedan en el borrador hasta que uses «Guardar (git)». Si son muchas (más de ~60), subilas en tandas: el navegador tiene un límite de espacio para el borrador.</p>
+        <div class="campo">
+          <label for="f-archivos">Fotos (JPG, PNG o WebP)</label>
+          <input type="file" id="f-archivos" accept="image/jpeg,image/png,image/webp" multiple>
+        </div>
+        <div id="f-informe" aria-live="polite"></div>
+      </div>
+      <div class="panel" style="margin-top:1rem">
+        <h2>Participantes sin foto</h2>
+        <div id="f-sin-foto"></div>
+      </div>
+    </section>
+
+    <!-- ===== Catálogos ===== -->
+    <section id="tab-catalogos" role="tabpanel" hidden>
+      <p style="color:var(--c-texto-2)">Los cambios se anotan solos en el borrador. Si borrás un valor que está en uso, te pido a qué otro reasignar esas personas.</p>
+      <div class="panel"><h2>Perfiles</h2><div id="c-perfiles"></div><button type="button" class="btn btn-secundario btn-chico" id="c-add-perfil">Agregar perfil</button></div>
+      <div class="panel" style="margin-top:1rem"><h2>Industrias</h2><div id="c-industrias"></div><button type="button" class="btn btn-secundario btn-chico" id="c-add-industria">Agregar industria</button></div>
+    </section>
+
+    <!-- ===== Configuración ===== -->
+    <section id="tab-config" role="tabpanel" hidden>
+      <div class="panel">
+        <h2>Agenda de participantes</h2>
+        <label class="checkbox-fila"><input type="checkbox" id="cfg-activa"> Agenda habilitada</label>
+        <div class="campo" style="margin-top:.6rem">
+          <label for="cfg-apertura">Fecha y hora de apertura (opcional)</label>
+          <input type="datetime-local" id="cfg-apertura">
+          <span class="ayuda">Si la dejás vacía, la agenda se abre apenas esté habilitada. <strong>Ojo:</strong> es solo un aviso en pantalla; los datos siguen siendo públicos en GitHub.</span>
+        </div>
+        <h2 style="margin-top:1.2rem">Textos editables</h2>
+        <div class="grid-form">
+          <div class="campo"><label for="cfg-cerrada-es">Agenda aún cerrada (ES)</label><textarea id="cfg-cerrada-es" rows="2" placeholder="La agenda estará disponible al finalizar la jornada."></textarea></div>
+          <div class="campo"><label for="cfg-cerrada-en">Agenda aún cerrada (EN)</label><textarea id="cfg-cerrada-en" rows="2" placeholder="The directory will be available at the end of the event."></textarea></div>
+          <div class="campo"><label for="cfg-contacto-es">Contacto cuando no se encuentra un DNI (ES)</label><textarea id="cfg-contacto-es" rows="2" placeholder="Escribinos a organizacion@ejemplo.com"></textarea></div>
+          <div class="campo"><label for="cfg-contacto-en">Contacto cuando no se encuentra un DNI (EN)</label><textarea id="cfg-contacto-en" rows="2" placeholder="Write to us at organizacion@ejemplo.com"></textarea></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== Diálogo: ajustes de GitHub ===== -->
+  <dialog id="dlg-ajustes" aria-labelledby="dlg-ajustes-titulo">
+    <form method="dialog" id="form-ajustes" novalidate>
+      <h2 id="dlg-ajustes-titulo">Ajustes de GitHub</h2>
+      <p id="ajustes-motivo" class="aviso" hidden></p>
+      <div class="grid-form">
+        <div class="campo"><label for="aj-usuario">Usuario</label><input type="text" id="aj-usuario" autocomplete="off" spellcheck="false"></div>
+        <div class="campo"><label for="aj-repo">Repositorio</label><input type="text" id="aj-repo" autocomplete="off" spellcheck="false"></div>
+        <div class="campo"><label for="aj-rama">Rama de los datos</label><input type="text" id="aj-rama" autocomplete="off" spellcheck="false"></div>
+        <div class="campo"><label for="aj-ruta">Ruta del archivo</label><input type="text" id="aj-ruta" autocomplete="off" spellcheck="false"></div>
+        <div class="campo completo">
+          <label for="aj-token">Token de GitHub</label>
+          <input type="password" id="aj-token" autocomplete="off" spellcheck="false" placeholder="Pegá acá tu token (github_pat_…)">
+          <span class="ayuda" id="aj-token-estado"></span>
+        </div>
+      </div>
+      <p id="aj-mensaje" role="status" aria-live="polite" style="min-height:1.5em"></p>
+      <div class="botonera">
+        <button type="button" class="btn btn-peligro btn-chico" id="aj-olvidar">Olvidar token</button>
+        <button type="button" class="btn btn-secundario btn-chico" id="aj-probar">Probar conexión</button>
+        <button type="button" class="btn btn-secundario btn-chico" id="aj-cerrar">Cerrar</button>
+        <button type="submit" class="btn btn-primario btn-chico" id="aj-guardar" value="guardar">Guardar ajustes</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- ===== Diálogo: participante ===== -->
+  <dialog id="dlg-participante" class="ancho" aria-labelledby="dlg-p-titulo">
+    <form id="form-participante" novalidate>
+      <h2 id="dlg-p-titulo">Participante</h2>
+      <div class="grid-form">
+        <div class="campo"><label for="pf-nombre">Nombre *</label><input type="text" id="pf-nombre" autocomplete="off"></div>
+        <div class="campo"><label for="pf-apellido">Apellido *</label><input type="text" id="pf-apellido" autocomplete="off"></div>
+        <div class="campo"><label for="pf-dni">DNI *</label><input type="text" id="pf-dni" inputmode="numeric" autocomplete="off"><span class="ayuda" id="pf-dni-ayuda"></span></div>
+        <div class="campo"><label for="pf-cargo">Rol / cargo *</label><input type="text" id="pf-cargo" autocomplete="off"></div>
+        <div class="campo"><label for="pf-empresa">Empresa *</label><input type="text" id="pf-empresa" autocomplete="off"></div>
+        <div class="campo"><label for="pf-linkedin">LinkedIn (URL)</label><input type="url" id="pf-linkedin" autocomplete="off" placeholder="https://www.linkedin.com/in/usuario"></div>
+        <div class="campo"><label for="pf-perfil">Perfil *</label><select id="pf-perfil"></select></div>
+        <div class="campo"><label for="pf-industria">Industria *</label><select id="pf-industria"></select></div>
+        <div class="campo completo">
+          <label for="pf-foto">Foto (opcional)</label>
+          <div style="display:flex;gap:.8rem;align-items:center;flex-wrap:wrap">
+            <div id="pf-foto-vista"></div>
+            <input type="file" id="pf-foto" accept="image/jpeg,image/png,image/webp" style="flex:1 1 200px">
+            <button type="button" class="btn btn-peligro btn-chico" id="pf-foto-quitar">Quitar foto</button>
+          </div>
+        </div>
+      </div>
+      <div id="pf-error" class="mensaje-error" role="alert" hidden></div>
+      <div class="botonera">
+        <button type="button" class="btn btn-secundario" id="pf-cancelar">Cancelar</button>
+        <button type="submit" class="btn btn-primario">Guardar en el borrador</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- ===== Diálogo: vista previa de la tarjeta ===== -->
+  <dialog id="dlg-previa" aria-labelledby="dlg-previa-titulo">
+    <h2 id="dlg-previa-titulo">Vista previa del pase</h2>
+    <div id="previa-lienzo" style="display:grid;justify-items:center"></div>
+    <div class="botonera"><button type="button" class="btn btn-secundario" id="previa-cerrar">Cerrar</button></div>
+  </dialog>
+
+  <!-- ===== Diálogo: borrador sin subir ===== -->
+  <dialog id="dlg-borrador" aria-labelledby="dlg-borrador-titulo">
+    <h2 id="dlg-borrador-titulo">Hay cambios sin subir</h2>
+    <p id="borrador-detalle"></p>
+    <p>¿Querés recuperarlos o descartarlos?</p>
+    <div class="botonera">
+      <button type="button" class="btn btn-peligro" id="borrador-descartar">Descartar</button>
+      <button type="button" class="btn btn-primario" id="borrador-recuperar">Recuperar</button>
+    </div>
+  </dialog>
+
+  <script src="vendor/qrcode.js"></script>
+  <script type="module" src="js/admin.js"></script>
+</body>
+</html>

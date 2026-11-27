@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0B1026">
+  <title data-i18n="pase.pagina">Mi pase · AI Next Step 2026</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <header class="encabezado">
+    <div class="contenedor">
+      <a class="marca" href="./">AI Next <span>Step</span> 2026</a>
+      <div id="selector-idioma"></div>
+    </div>
+  </header>
+
+  <main class="contenedor pagina">
+    <!-- Paso 1: ingresar el DNI -->
+    <section id="vista-form" class="pase-form panel">
+      <h1 data-i18n="pase.titulo">Tu pase para AI Next Step 2026</h1>
+      <p data-i18n="pase.texto">Ingresá tu DNI para ver tu tarjeta de presentación.</p>
+      <form id="form-dni" novalidate>
+        <div class="campo">
+          <label for="dni" data-i18n="pase.campo">Ingresá tu DNI</label>
+          <input id="dni" name="dni" type="text" inputmode="numeric" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="14" aria-describedby="dni-ayuda dni-error">
+          <span id="dni-ayuda" class="ayuda" data-i18n="pase.ayuda">Podés escribirlo con o sin puntos.</span>
+          <div id="dni-error" class="mensaje-error" role="alert" hidden></div>
+        </div>
+        <button class="btn btn-primario" type="submit" id="btn-ver" data-i18n="pase.boton">Ver mi pase</button>
+      </form>
+      <p id="estado-carga" aria-live="polite" style="margin:1rem 0 0"></p>
+      <div id="aviso" class="aviso error" role="alert" hidden style="margin-top:1rem"></div>
+    </section>
+
+    <!-- Paso 2: la tarjeta con su QR -->
+    <section id="vista-pase" class="pase-resultado" hidden>
+      <h2 id="titulo-pase" class="solo-lectores" tabindex="-1"></h2>
+      <div class="pase-lienzo" id="lienzo"></div>
+      <p id="aviso-sin-linkedin" class="aviso" hidden style="max-width:380px"></p>
+      <div class="pase-acciones">
+        <button type="button" class="btn btn-primario" id="btn-png" data-i18n="pase.descargar_png">Descargar imagen (PNG)</button>
+        <button type="button" class="btn btn-secundario" id="btn-pdf" data-i18n="pase.descargar_pdf">Descargar PDF</button>
+        <button type="button" class="btn btn-secundario" id="btn-compartir" data-i18n="pase.compartir">Compartir</button>
+      </div>
+      <p id="estado-accion" class="ayuda" aria-live="polite" style="margin:0;color:var(--c-texto-2)"></p>
+      <button type="button" class="btn btn-secundario btn-chico" id="btn-otro" data-i18n="pase.otro">Consultar otro DNI</button>
+    </section>
+  </main>
+
+  <script src="vendor/qrcode.js"></script>
+  <script type="module" src="js/pase.js"></script>
+</body>
+</html>

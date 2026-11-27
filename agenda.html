@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0B1026">
+  <title data-i18n="agenda.pagina">Agenda de participantes · AI Next Step 2026</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <header class="encabezado">
+    <div class="contenedor">
+      <a class="marca" href="./">AI Next <span>Step</span> 2026</a>
+      <div id="selector-idioma"></div>
+    </div>
+  </header>
+
+  <main class="contenedor pagina">
+    <h1 data-i18n="agenda.titulo">Agenda de participantes</h1>
+
+    <p id="cargando" aria-live="polite"><span class="spinner" aria-hidden="true"></span> <span data-i18n="cargando">Cargando…</span></p>
+    <div id="aviso" class="aviso error" role="alert" hidden></div>
+    <div id="cerrada" class="panel vacio" hidden></div>
+
+    <div id="contenido" hidden>
+      <div class="agenda-barra">
+        <div class="fila">
+          <input type="search" id="buscar" autocomplete="off" data-i18n-placeholder="agenda.buscar" data-i18n-aria="agenda.buscar" placeholder="Buscar por nombre, empresa o cargo">
+          <button type="button" class="btn btn-secundario" id="btn-filtros" aria-expanded="false" aria-controls="panel-filtros"></button>
+        </div>
+        <div class="agenda-resumen">
+          <span id="contador"></span>
+          <div id="etiquetas-activas" class="etiquetas-activas"></div>
+          <button type="button" class="btn btn-secundario btn-chico" id="btn-limpiar" hidden data-i18n="agenda.limpiar">Limpiar filtros</button>
+        </div>
+      </div>
+
+      <div class="agenda-layout">
+        <aside id="panel-filtros" class="panel-filtros" aria-labelledby="titulo-filtros">
+          <div class="cabecera-sheet solo-movil">
+            <h2 id="titulo-filtros" style="margin:0;font-size:1.1rem" data-i18n="agenda.filtros">Filtros</h2>
+            <button type="button" class="btn btn-secundario btn-chico" id="btn-cerrar-filtros" data-i18n="agenda.cerrar">Cerrar</button>
+          </div>
+          <fieldset id="filtro-perfil"></fieldset>
+          <fieldset id="filtro-industria"></fieldset>
+          <button type="button" class="btn btn-primario solo-movil" id="btn-aplicar" style="width:100%" data-i18n="agenda.listo">Ver resultados</button>
+        </aside>
+        <div class="velo" id="velo"></div>
+
+        <section aria-live="off">
+          <div id="grilla" class="agenda-grilla"></div>
+          <div id="sin-resultados" class="vacio" hidden>
+            <p style="color:var(--c-texto);font-weight:700;margin:0" data-i18n="agenda.sin_resultados">No hay participantes con esos filtros.</p>
+            <p style="margin:.3rem 0 0" data-i18n="agenda.sin_resultados_ayuda">Probá quitando algún filtro.</p>
+            <button type="button" class="btn btn-secundario" id="btn-limpiar-2" data-i18n="agenda.limpiar">Limpiar filtros</button>
+          </div>
+          <div style="text-align:center;margin-top:1.25rem"><button type="button" class="btn btn-secundario" id="btn-mas" hidden data-i18n="agenda.mas">Mostrar más</button></div>
+        </section>
+      </div>
+    </div>
+    <p id="anuncio" class="solo-lectores" role="status" aria-live="polite"></p>
+  </main>
+
+  <script type="module" src="js/agenda.js"></script>
+</body>
+</html>
